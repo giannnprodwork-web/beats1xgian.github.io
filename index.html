@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1XGIAN Beats | Portal Exclusivo</title>
+    <style>
+        /* Estilos - Gris y Negro Profesional */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        .header {
+            background-color: #111;
+            padding: 1.2rem 5%;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            color: #888;
+            font-size: 1.8rem;
+        }
+        
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .producer-name {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 2px;
+        }
+        
+        /* Navegación */
+        .nav {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            background-color: #222;
+            color: #ccc;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #333;
+            color: #fff;
+        }
+        
+        /* Secciones */
+        .section {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Sección de Acceso */
+        .access-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 3rem auto;
+        }
+        
+        .welcome-title {
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        
+        .producer-badge {
+            display: inline-block;
+            background-color: #222;
+            color: #ccc;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        .access-form {
+            background-color: #111;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #222;
+            margin-top: 2rem;
+        }
+        
+        /* Catálogo */
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #222;
+        }
+        
+        .catalog-title {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+        
+        /* Beats Grid */
+        .beats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .beat-card {
+            background-color: #111;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .beat-card:hover {
+            transform: translateY(-5px);
+            border-color: #333;
+        }
+        
+        .beat-header {
+            padding: 1.5rem;
+            background-color: #151515;
+            border-bottom: 1px solid #222;
+        }
+        
+        .beat-title {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+        
+        .beat-tag {
+            display: inline-block;
+            background-color: #2a2a2a;
+            color: #888;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .beat-info {
+            padding: 1.5rem;
+        }
+        
+        /* Precios */
+        .price-section {
+            margin: 1rem 0;
+        }
+        
+        .currency-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .currency-btn {
+            padding: 0.5rem 1rem;
+            background-color: #222;
+            color: #ccc;
+            border: 1px solid #333;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .currency-btn.active {
+            background-color: #333;
+            color: #fff;
+            border-color: #444;
+        }
+        
+        .price-display {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        
+        /* Botones */
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: #333;
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background-color: #444;
+        }
+        
+        .btn-tebex {
+            background-color: #7b3fe4;
+            color: white;
+        }
+        
+        .btn-tebex:hover {
+            background-color: #8a4ff5;
+        }
+        
+        /* Panel Admin */
+        .admin-panel {
+            background-color: #111;
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid #222;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 0.5rem;
+        }
+        
+        .admin-tab {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .admin-tab.active {
+            color: #fff;
+            background-color: #222;
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content.active {
+            display: block;
+        }
+        
+        .admin-form {
+            background-color: #151515;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #222;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #444;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Términos y Condiciones */
+        .terms-container {
+            background-color: #111;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #222;
+            max-height: 500px;
+            overflow-y: auto;
+            margin-top: 2rem;
+        }
+        
+        .terms-content {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+        
+        .terms-content h3 {
+            color: #fff;
+            margin: 1.5rem 0 0.8rem 0;
+        }
+        
+        .terms-content ul {
+            padding-left: 1.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #111;
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid #222;
+            margin-top: 3rem;
+        }
+        
+        /* Mensajes */
+        .message {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .message.success {
+            background-color: #1a331a;
+            color: #4CAF50;
+            border: 1px solid #2d4d2d;
+            display: block;
+        }
+        
+        .message.error {
+            background-color: #331a1a;
+            color: #f44336;
+            border: 1px solid #4d2d2d;
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .beats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .currency-selector {
+                justify-content: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-headphones logo-icon"></i>
+            <div>
+                <div class="logo-text">BEATS EXCLUSIVE</div>
+                <div class="producer-name">Productor: 1XGIAN</div>
+            </div>
+        </div>
+        <div class="nav">
+            <button class="nav-btn" onclick="showSection('catalog')">
+                <i class="fas fa-music"></i> Catálogo
+            </button>
+            <button class="nav-btn" onclick="showSection('admin')">
+                <i class="fas fa-cog"></i> Admin
+            </button>
+            <button class="nav-btn" onclick="showSection('terms')">
+                <i class="fas fa-file-contract"></i> Términos
+            </button>
+        </div>
+    </header>
+
+    <!-- Mensajes -->
+    <div id="message" class="message"></div>
+
+    <!-- Sección de Acceso -->
+    <section id="access-section" class="section active">
+        <div class="access-container">
+            <h1 class="welcome-title">Portal Exclusivo de Beats</h1>
+            <div class="producer-badge">
+                <i class="fas fa-user"></i> Productor Oficial: 1XGIAN
+            </div>
+            
+            <p style="color: #aaa; max-width: 500px; margin: 0 auto 1.5rem;">
+                Accede a la colección exclusiva de beats producidos por 1XGIAN. 
+                Licencias profesionales para artistas serios.
+            </p>
+            
+            <div class="access-form">
+                <h2 style="color: #fff; margin-bottom: 1.5rem;">Acceso al Portal</h2>
+                <p style="color: #888; margin-bottom: 1.5rem;">
+                    Ingresa tu correo electrónico para verificar tu acceso
+                </p>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="email" id="user-email" class="form-control" 
+                           placeholder="tu@email.com" style="margin-bottom: 1rem;">
+                    <button class="btn btn-primary" onclick="grantAccess()" style="width: 100%;">
+                        <i class="fas fa-lock-open"></i> Verificar Acceso
+                    </button>
+                </div>
+                
+                <div style="color: #666; font-size: 0.9rem; margin-top: 1rem;">
+                    <p><i class="fas fa-shield-alt"></i> Tu información está protegida</p>
+                    <p><i class="fas fa-bolt"></i> Acceso inmediato tras verificación</p>
+                </div>
+            </div>
+            
+            <!-- Información de Monedas -->
+            <div style="margin-top: 2rem; color: #888; font-size: 0.9rem;">
+                <p><i class="fas fa-money-check-alt"></i> Aceptamos: USD, EUR, ARS, BTC, ETH, USDT</p>
+                <p><i class="fas fa-shopping-cart"></i> Procesamiento seguro mediante Tebex</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección del Catálogo -->
+    <section id="catalog-section" class="section">
+        <div class="catalog-header">
+            <h2 class="catalog-title">Beats de 1XGIAN</h2>
+            <button class="nav-btn" onclick="showSection('access')">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+        </div>
+        
+        <div class="beats-grid" id="beats-grid">
+            <!-- Beats se cargarán aquí -->
+        </div>
+    </section>
+
+    <!-- Panel de Administración -->
+    <section id="admin-section" class="section">
+        <div class="catalog-header">
+            <h2 class="catalog-title">Panel de Administración</h2>
+            <div>
+                <button class="nav-btn" onclick="showSection('catalog')">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+        </div>
+        
+        <div class="admin-panel">
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('manage')">
+                    Gestionar Beats
+                </button>
+                <button class="admin-tab" onclick="switchAdminTab('tebex')">
+                    Configurar Tebex
+                </button>
+                <button class="admin-tab" onclick="switchAdminTab('stats')">
+                    Estadísticas
+                </button>
+            </div>
+            
+            <!-- Tab: Gestionar Beats -->
+            <div id="manage-tab" class="admin-content active">
+                <div class="admin-form">
+                    <h3 style="color: #fff; margin-bottom: 1rem;">Agregar Nuevo Beat</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Título del Beat</label>
+                            <input type="text" id="beat-title" class="form-control" placeholder="Ej: Midnight Dreams">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Tipo de Licencia</label>
+                            <select id="beat-license" class="form-control">
+                                <option value="Basic">Basic</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Exclusive">Exclusive</option>
+                                <option value="Unlimited">Unlimited</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Descripción</label>
+                        <textarea id="beat-description" class="form-control" rows="3" 
+                                  placeholder="Describe el beat..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Precio Base (USD)</label>
+                            <input type="number" id="beat-price-usd" class="form-control" 
+                                   placeholder="29.99" step="0.01">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label class="form-label">Género</label>
+                            <select id="beat-genre" class="form-control">
+                                <option value="Trap">Trap</option>
+                                <option value="Drill">Drill</option>
+                                <option value="Hip-Hop">Hip-Hop</option>
+                                <option value="R&B">R&B</option>
+                                <option value="Reggaeton">Reggaeton</option>
+                                <option value="Experimental">Experimental</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Enlace de Previsualización</label>
+                        <input type="text" id="beat-preview" class="form-control" 
+                               placeholder="https://soundcloud.com/1xgian/...">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="addNewBeat()" style="width: 100%;">
+                        <i class="fas fa-plus-circle"></i> Agregar Beat al Catálogo
+                    </button>
+                </div>
+                
+                <h3 style="color: #fff; margin: 2rem 0 1rem 0;">Beats en el Sistema</h3>
+                <div id="admin-beats-list">
+                    <!-- Lista de beats se cargará aquí -->
+                </div>
+            </div>
+            
+            <!-- Tab: Configurar Tebex -->
+            <div id="tebex-tab" class="admin-content">
+                <div class="admin-form">
+                    <h3 style="color: #fff; margin-bottom: 1rem;">
+                        <i class="fas fa-shopping-cart"></i> Configuración de Tebex
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tebex Store ID</label>
+                        <input type="text" id="tebex-store-id" class="form-control" 
+                               placeholder="Tu ID de tienda en Tebex">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Clave Secreta de Webhook</label>
+                        <input type="text" id="tebex-secret" class="form-control" 
+                               placeholder="Clave para verificar pagos">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">URL de Retorno</label>
+                        <input type="text" id="tebex-return-url" class="form-control" 
+                               placeholder="https://tustienda.tebex.io">
+                    </div>
+                    
+                    <button class="btn btn-tebex" onclick="saveTebexConfig()" style="width: 100%;">
+                        <i class="fas fa-save"></i> Guardar Configuración Tebex
+                    </button>
+                    
+                    <div style="margin-top: 1.5rem; padding: 1rem; background-color: #151515; border-radius: 4px;">
+                        <p style="color: #ccc; margin-bottom: 0.5rem;">
+                            <i class="fas fa-info-circle"></i> Configuración de Monedas:
+                        </p>
+                        <p style="color: #888; font-size: 0.9rem;">
+                            USD, EUR, ARS, BTC, ETH, USDT habilitadas por defecto
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab: Estadísticas -->
+            <div id="stats-tab" class="admin-content">
+                <h3 style="color: #fff; margin-bottom: 1.5rem;">Estadísticas de Ventas</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <div style="background-color: #151515; padding: 1.5rem; border-radius: 6px; text-align: center;">
+                        <p style="color: #888; font-size: 0.9rem;">Total Beats</p>
+                        <p id="stats-total-beats" style="font-size: 2rem; color: #fff; font-weight: 600;">0</p>
+                    </div>
+                    
+                    <div style="background-color: #151515; padding: 1.5rem; border-radius: 6px; text-align: center;">
+                        <p style="color: #888; font-size: 0.9rem;">Ventas Totales</p>
+                        <p id="stats-total-sales" style="font-size: 2rem; color: #fff; font-weight: 600;">$0</p>
+                    </div>
+                    
+                    <div style="background-color: #151515; padding: 1.5rem; border-radius: 6px; text-align: center;">
+                        <p style="color: #888; font-size: 0.9rem;">Visitas Hoy</p>
+                        <p id="stats-visits" style="font-size: 2rem; color: #fff; font-weight: 600;">0</p>
+                    </div>
+                </div>
+                
+                <h4 style="color: #fff; margin-bottom: 1rem;">Beats Más Vendidos</h4>
+                <div id="stats-top-beats" style="background-color: #151515; padding: 1rem; border-radius: 6px;">
+                    <!-- Estadísticas se cargarán aquí -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Términos y Condiciones -->
+    <section id="terms-section" class="section">
+        <div class="catalog-header">
+            <h2 class="catalog-title">Términos y Condiciones</h2>
+            <button class="nav-btn" onclick="showSection('access')">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+        </div>
+        
+        <div class="terms-container">
+            <div class="terms-content">
+                <h3>Términos de Servicio - 1XGIAN Beats</h3>
+                <p><strong>Última actualización:</strong> Enero 2024</p>
+                
+                <h3>1. Propiedad Intelectual</h3>
+                <p>Todos los beats, instrumentales, melodías y composiciones disponibles en este portal son propiedad exclusiva de <strong>1XGIAN (Gianfranco Rodriguez)</strong>, registrados bajo derechos de autor. Al adquirir una licencia, usted adquiere derechos de uso limitados según el tipo de licencia seleccionada, NO la propiedad intelectual del beat.</p>
+                
+                <h3>2. Tipos de Licencia</h3>
+                <ul>
+                    <li><strong>Basic:</strong> Uso no comercial, redes sociales (hasta 100k reproducciones)</li>
+                    <li><strong>Premium:</strong> Uso comercial, streaming ilimitado, 1 video musical</li>
+                    <li><strong>Exclusive:</strong> Derechos exclusivos, uso comercial ilimitado, masterfiles incluidos</li>
+                    <li><strong>Unlimited:</strong> Todos los derechos exclusivos + distribución major</li>
+                </ul>
+                
+                <h3>3. Proceso de Compra y Pagos</h3>
+                <p>Los pagos se procesan mediante <strong>Tebex.io</strong>, plataforma segura de procesamiento de pagos. Aceptamos múltiples métodos:</p>
+                <ul>
+                    <li>Monedas Fiat: USD, EUR, ARS</li>
+                    <li>Criptomonedas: Bitcoin (BTC), Ethereum (ETH), USDT</li>
+                    <li>Tarjetas de crédito/débito internacionales</li>
+                    <li>PayPal y transferencias bancarias (según región)</li>
+                </ul>
+                
+                <h3>4. Política de Reembolsos</h3>
+                <p>Debido a la naturaleza digital e inmediata del producto, <strong>NO ofrecemos reembolsos</strong> una vez que los archivos han sido descargados. En caso de error en la compra o problemas técnicos verificables, contactar dentro de las 24 horas para solución.</p>
+                
+                <h3>5. Uso Aceptable</h3>
+                <p>Los beats adquiridos NO pueden ser:</p>
+                <ul>
+                    <li>Revendidos o redistribuidos en su forma original</li>
+                    <li>Utilizados para contenido ilegal, discriminatorio o de odio</li>
+                    <li>Modificados y registrados como obra propia</li>
+                    <li>Compartidos con terceros sin autorización</li>
+                </ul>
+                
+                <h3>6. Acreditación</h3>
+                <p>En todos los usos públicos del beat, debe acreditarse: <strong>"Producido por 1XGIAN"</strong> en los créditos y descripciones.</p>
+                
+                <h3>7. Limitación de Responsabilidad</h3>
+                <p>1XGIAN no se hace responsable por:</p>
+                <ul>
+                    <li>Problemas técnicos del comprador con los archivos</li>
+                    <li>Uso indebido de los beats adquiridos</li>
+                    <li>Reclamaciones de terceros sobre samples incluidos (todos los beats son 100% originales)</li>
+                    <li>Cambios en políticas de plataformas de streaming</li>
+                </ul>
+                
+                <h3>8. Modificaciones</h3>
+                <p>Nos reservamos el derecho de modificar estos términos, precios y licencias. Los cambios no afectarán licencias ya adquiridas.</p>
+                
+                <h3>9. Contacto y Soporte</h3>
+                <p>Para consultas legales, soporte técnico o problemas de compra:</p>
+                <ul>
+                    <li>Email: legal@1xgianbeats.com</li>
+                    <li>Soporte: support@1xgianbeats.com</li>
+                    <li>Instagram: @1xgian</li>
+                </ul>
+                
+                <p style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #333; color: #666;">
+                    Al acceder y utilizar este portal, usted acepta todos los términos y condiciones aquí expuestos.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="color: #888; margin-bottom: 0.5rem;">
+                <i class="fas fa-copyright"></i> 2024 1XGIAN Beats. Todos los derechos reservados.
+            </p>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">
+                Productor: Gianfranco Rodriguez | Registrado en ASCAP/BMI
+            </p>
+            <div style="color: #555; font-size: 0.8rem;">
+                <p>Procesamiento de pagos mediante Tebex | Licencias verificables | Soporte 24/7</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema Completo de Beats con Múltiples Monedas
+        const BeatStore = {
+            // Datos del Productor
+            producer: "1XGIAN",
+            producerFullName: "Gianfranco Rodriguez",
+            
+            // Tasas de cambio (ejemplo)
+            exchangeRates: {
+                USD: 1,
+                EUR: 0.92,
+                ARS: 820,
+                BTC: 0.000023,
+                ETH: 0.00038,
+                USDT: 1
+            },
+            
+            // Configuración
+            selectedCurrency: "USD",
+            userEmail: "",
+            beats: [],
+            tebexConfig: {},
+            
+            // Inicialización
+            init() {
+                this.loadData();
+                if (this.beats.length === 0) {
+                    this.loadDemoBeats();
+                }
+                
+                this.showSection('access');
+                this.updateCurrencyDisplay();
+            },
+            
+            // Cargar datos
+            loadData() {
+                const saved = localStorage.getItem('1xgian_beats_store');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    this.beats = data.beats || [];
+                    this.userEmail = data.userEmail || "";
+                    this.selectedCurrency = data.selectedCurrency || "USD";
+                    this.tebexConfig = data.tebexConfig || {};
+                }
+            },
+            
+            // Guardar datos
+            saveData() {
+                const data = {
+                    beats: this.beats,
+                    userEmail: this.userEmail,
+                    selectedCurrency: this.selectedCurrency,
+                    tebexConfig: this.tebexConfig,
+                    lastUpdated: new Date().toISOString()
+                };
+                localStorage.setItem('1xgian_beats_store', JSON.stringify(data));
+            },
+            
+            // Beats de demostración
+            loadDemoBeats() {
+                this.beats = [
+                    {
+                        id: 1,
+                        title: "MIDNIGHT DRILL",
+                        producer: "1XGIAN",
+                        license: "Premium",
+                        genre: "Drill",
+                        description: "Drill oscuro con 808 potentes y melodía atmosférica. Perfecto para temas introspectivos.",
+                        priceUSD: 49.99,
+                        previewUrl: "https://soundcloud.com/1xgian/midnight-drill-preview",
+                        tags: ["Drill", "Oscuro", "Atmosférico"],
+                        createdAt: new Date().toISOString(),
+                        sales: 12
+                    },
+                    {
+                        id: 2,
+                        title: "TRAP ROYALTY",
+                        producer: "1XGIAN",
+                        license: "Exclusive",
+                        genre: "Trap",
+                        description: "Trap épico con orquestación sinfónica y batería poderosa. Para proyectos ambiciosos.",
+                        priceUSD: 299.99,
+                        previewUrl: "https://soundcloud.com/1xgian/trap-royalty-preview",
+                        tags: ["Trap", "Épico", "Orquestal"],
+                        createdAt: new Date().toISOString(),
+                        sales: 5
+                    },
+                    {
+                        id: 3,
+                        title: "REGGAETON FLOW",
+                        producer: "1XGIAN",
+                        license: "Basic",
+                        genre: "Reggaeton",
+                        description: "Ritmo latino moderno con dembow actual y melodías pegajosas. Ideal para verano.",
+                        priceUSD: 29.99,
+                        previewUrl: "https://soundcloud.com/1xgian/reggaeton-flow-preview",
+                        tags: ["Reggaeton", "Latino", "Verano"],
+                        createdAt: new Date().toISOString(),
+                        sales: 18
+                    },
+                    {
+                        id: 4,
+                        title: "EXPERIMENTAL WAVES",
+                        producer: "1XGIAN",
+                        license: "Unlimited",
+                        genre: "Experimental",
+                        description: "Beat vanguardista con sonidos orgánicos y estructura no convencional. Para artistas innovadores.",
+                        priceUSD: 499.99,
+                        previewUrl: "https://soundcloud.com/1xgian/experimental-waves-preview",
+                        tags: ["Experimental", "Vanguardista", "Único"],
+                        createdAt: new Date().toISOString(),
+                        sales: 2
+                    }
+                ];
+                this.saveData();
+            },
+            
+            // Validación de email
+            isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            },
+            
+            // Acceso al portal
+            grantAccess() {
+                const email = document.getElementById('user-email').value;
+                
+                if (!this.isValidEmail(email)) {
+                    this.showMessage('Por favor ingresa un correo electrónico válido', 'error');
+                    return false;
+                }
+                
+                this.userEmail = email;
+                this.saveData();
+                
+                this.showMessage(`¡Acceso concedido! Bienvenido ${email}`, 'success');
+                
+                setTimeout(() => {
+                    this.showSection('catalog');
+                    this.renderBeats();
+                }, 1500);
+                
+                return true;
+            },
+            
+            // Conversión de moneda
+            convertPrice(priceUSD, currency) {
+                const rate = this.exchangeRates[currency] || 1;
+                let convertedPrice = priceUSD * rate;
+                
+                // Formatear según la moneda
+                switch(currency) {
+                    case 'USD':
+                    case 'EUR':
+                    case 'ARS':
+                        return `${currency} ${convertedPrice.toFixed(2)}`;
+                    case 'BTC':
+                        return `₿ ${convertedPrice.toFixed(6)}`;
+                    case 'ETH':
+                        return `Ξ ${convertedPrice.toFixed(5)}`;
+                    case 'USDT':
+                        return `${convertedPrice.toFixed(2)} USDT`;
+                    default:
+                        return `$${convertedPrice.toFixed(2)}`;
+                }
+            },
+            
+            // Cambiar moneda
+            changeCurrency(currency) {
+                this.selectedCurrency = currency;
+                this.saveData();
+                this.updateCurrencyDisplay();
+                this.renderBeats();
+                
+                // Actualizar botones de moneda
+                document.querySelectorAll('.currency-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            },
+            
+            // Actualizar display de moneda
+            updateCurrencyDisplay() {
+                const currencyBtns = document.querySelectorAll('.currency-btn');
+                currencyBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.textContent.includes(this.selectedCurrency)) {
+                        btn.classList.add('active');
+                    }
+                });
+            },
+            
+            // Renderizar beats
+            renderBeats() {
+                const beatsGrid = document.getElementById('beats-grid');
+                if (!beatsGrid) return;
+                
+                beatsGrid.innerHTML = '';
+                
+                this.beats.forEach(beat => {
+                    const price = this.convertPrice(beat.priceUSD, this.selectedCurrency);
+                    
+                    const beatCard = document.createElement('div');
+                    beatCard.className = 'beat-card';
+                    beatCard.innerHTML = `
+                        <div class="beat-header">
+                            <h3 class="beat-title">${beat.title}</h3>
+                            <p style="color: #888; font-size: 0.9rem;">Por ${beat.producer}</p>
+                            <div class="beat-tag">${beat.license}</div>
+                            <div class="beat-tag">${beat.genre}</div>
+                        </div>
+                        
+                        <div class="beat-info">
+                            <p style="color: #aaa; margin-bottom: 1rem;">${beat.description}</p>
+                            
+                            <div class="price-section">
+                                <div class="currency-selector">
+                                    <button class="currency-btn" onclick="BeatStore.changeCurrency('USD')">USD</button>
+                                    <button class="currency-btn" onclick="BeatStore.changeCurrency('EUR')">EUR</button>
+                                    <button class="currency-btn" onclick="BeatStore.changeCurrency('ARS')">ARS</button>
+                                    <button class="currency-btn" onclick="BeatStore.changeCurrency('BTC')">BTC</button>
+                                    <button class="currency-btn" onclick="BeatStore.changeCurrency('ETH')">ETH</button>
+                                    <button class="currency-btn" onclick="BeatStore.changeCurrency('USDT')">USDT</button>
+                                </div>
+                                
+                                <div class="price-display">${price}</div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                <button class="btn" onclick="BeatStore.previewBeat(${beat.id})" style="flex: 1;">
+                                    <i class="fas fa-play"></i> Escuchar
+                                </button>
+                                <button class="btn btn-primary" onclick="BeatStore.purchaseBeat(${beat.id})" style="flex: 1;">
+                                    <i class="fas fa-shopping-cart"></i> Comprar
+                                </button>
+                            </div>
+                            
+                            <p style="color: #666; font-size: 0.8rem; margin-top: 1rem;">
+                                <i class="fas fa-info-circle"></i> Licencia ${beat.license} - Incluye stems
+                            </p>
+                        </div>
+                    `;
+                    beatsGrid.appendChild(beatCard);
+                });
+            },
+            
+            // Vista previa del beat
+            previewBeat(beatId) {
+                const beat = this.beats.find(b => b.id === beatId);
+                if (beat && beat.previewUrl) {
+                    window.open(beat.previewUrl, '_blank');
+                    this.showMessage(`Reproduciendo vista previa de ${beat.title}`, 'success');
+                } else {
+                    this.showMessage('Vista previa no disponible', 'error');
+                }
+            },
+            
+            // Compra del beat (redirige a Tebex)
+            purchaseBeat(beatId) {
+                const beat = this.beats.find(b => b.id === beatId);
+                if (!beat) return;
+                
+                const price = this.convertPrice(beat.priceUSD, this.selectedCurrency);
+                
+                if (confirm(`¿Comprar "${beat.title}" por ${price}?\n\nSerás redirigido a Tebex para completar el pago.`)) {
+                    // En una implementación real, aquí iría la integración con Tebex API
+                    const tebexUrl = this.tebexConfig.storeUrl || 'https://1xgian.tebex.io';
+                    const productId = `beat_${beat.id}_${this.selectedCurrency.toLowerCase()}`;
+                    
+                    this.showMessage(`Redirigiendo a Tebex para completar tu compra...`, 'success');
+                    
+                    // Simulación de redirección a Tebex
+                    setTimeout(() => {
+                        this.showMessage(`🎵 ¡Compra procesada! Te enviaremos los archivos a ${this.userEmail}`, 'success');
+                        
+                        // Registrar la venta
+                        beat.sales = (beat.sales || 0) + 1;
+                        this.saveData();
+                        this.updateStats();
+                    }, 2000);
+                }
+            },
+            
+            // Agregar nuevo beat
+            addNewBeat() {
+                const title = document.getElementById('beat-title').value;
+                const license = document.getElementById('beat-license').value;
+                const description = document.getElementById('beat-description').value;
+                const priceUSD = parseFloat(document.getElementById('beat-price-usd').value);
+                const genre = document.getElementById('beat-genre').value;
+                const previewUrl = document.getElementById('beat-preview').value;
+                
+                if (!title || !priceUSD) {
+                    this.showMessage('Título y precio son requeridos', 'error');
+                    return;
+                }
+                
+                const newBeat = {
+                    id: this.beats.length > 0 ? Math.max(...this.beats.map(b => b.id)) + 1 : 1,
+                    title,
+                    producer: this.producer,
+                    license,
+                    genre,
+                    description,
+                    priceUSD,
+                    previewUrl: previewUrl || `https://soundcloud.com/1xgian/${title.toLowerCase().replace(/\s+/g, '-')}-preview`,
+                    tags: [genre, license],
+                    createdAt: new Date().toISOString(),
+                    sales: 0
+                };
+                
+                this.beats.push(newBeat);
+                this.saveData();
+                
+                this.showMessage(`Beat "${title}" agregado exitosamente`, 'success');
+                this.renderBeats();
+                this.renderAdminBeats();
+                this.updateStats();
+                
+                // Limpiar formulario
+                document.getElementById('beat-title').value = '';
+                document.getElementById('beat-description').value = '';
+                document.getElementById('beat-price-usd').value = '';
+                document.getElementById('beat-preview').value = '';
+            },
+            
+            // Renderizar beats en admin
+            renderAdminBeats() {
+                const beatsList = document.getElementById('admin-beats-list');
+                if (!beatsList) return;
+                
+                beatsList.innerHTML = '';
+                
+                this.beats.forEach(beat => {
+                    const beatElement = document.createElement('div');
+                    beatElement.style.cssText = `
+                        background-color: #151515;
+                        padding: 1rem;
+                        border-radius: 6px;
+                        margin-bottom: 1rem;
+                        border: 1px solid #222;
+                    `;
+                    
+                    beatElement.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4 style="color: #fff; margin-bottom: 0.3rem;">${beat.title}</h4>
+                                <p style="color: #888; font-size: 0.9rem;">
+                                    ${beat.genre} • ${beat.license} • $${beat.priceUSD} USD
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="nav-btn" onclick="BeatStore.editBeat(${beat.id})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="nav-btn" style="background-color: #331a1a; color: #f44336;" 
+                                        onclick="BeatStore.deleteBeat(${beat.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p style="color: #aaa; margin-top: 0.5rem; font-size: 0.9rem;">
+                            ${beat.description}
+                        </p>
+                        <p style="color: #666; font-size: 0.8rem; margin-top: 0.5rem;">
+                            Ventas: ${beat.sales || 0} • Creado: ${new Date(beat.createdAt).toLocaleDateString()}
+                        </p>
+                    `;
+                    
+                    beatsList.appendChild(beatElement);
+                });
+            },
+            
+            // Editar beat
+            editBeat(beatId) {
+                const beat = this.beats.find(b => b.id === beatId);
+                if (!beat) return;
+                
+                // Rellenar formulario
+                document.getElementById('beat-title').value = beat.title;
+                document.getElementById('beat-license').value = beat.license;
+                document.getElementById('beat-description').value = beat.description;
+                document.getElementById('beat-price-usd').value = beat.priceUSD;
+                document.getElementById('beat-genre').value = beat.genre;
+                document.getElementById('beat-preview').value = beat.previewUrl || '';
+                
+                this.showMessage(`Editando "${beat.title}" - Modifica y haz clic en "Agregar" para actualizar`, 'success');
+            },
+            
+            // Eliminar beat
+            deleteBeat(beatId) {
+                if (confirm('¿Estás seguro de eliminar este beat? Esta acción no se puede deshacer.')) {
+                    const index = this.beats.findIndex(b => b.id === beatId);
+                    if (index !== -1) {
+                        this.beats.splice(index, 1);
+                        this.saveData();
+                        this.renderBeats();
+                        this.renderAdminBeats();
+                        this.updateStats();
+                        this.showMessage('Beat eliminado exitosamente', 'success');
+                    }
+                }
+            },
+            
+            // Guardar configuración de Tebex
+            saveTebexConfig() {
+                const storeId = document.getElementById('tebex-store-id').value;
+                const secret = document.getElementById('tebex-secret').value;
+                const returnUrl = document.getElementById('tebex-return-url').value;
+                
+                this.tebexConfig = {
+                    storeId,
+                    secret,
+                    returnUrl,
+                    storeUrl: `https://${storeId}.tebex.io`,
+                    configured: true,
+                    configuredAt: new Date().toISOString()
+                };
+                
+                this.saveData();
+                this.showMessage('Configuración de Tebex guardada exitosamente', 'success');
+            },
+            
+            // Actualizar estadísticas
+            updateStats() {
+                // Total beats
+                document.getElementById('stats-total-beats').textContent = this.beats.length;
+                
+                // Total ventas
+                const totalSales = this.beats.reduce((sum, beat) => sum + (beat.priceUSD * (beat.sales || 0)), 0);
+                document.getElementById('stats-total-sales').textContent = `$${totalSales.toFixed(2)}`;
+                
+                // Visitas (simuladas)
+                document.getElementById('stats-visits').textContent = Math.floor(Math.random() * 50) + 20;
+                
+                // Beats más vendidos
+                const topBeatsContainer = document.getElementById('stats-top-beats');
+                if (topBeatsContainer) {
+                    const sortedBeats = [...this.beats].sort((a, b) => (b.sales || 0) - (a.sales || 0)).slice(0, 5);
+                    
+                    topBeatsContainer.innerHTML = '';
+                    
+                    sortedBeats.forEach(beat => {
+                        const beatElement = document.createElement('div');
+                        beatElement.style.cssText = `
+                            padding: 0.8rem;
+                            border-bottom: 1px solid #222;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                        `;
+                        
+                        beatElement.innerHTML = `
+                            <div>
+                                <p style="color: #fff; font-weight: 500;">${beat.title}</p>
+                                <p style="color: #888; font-size: 0.8rem;">${beat.genre} • ${beat.license}</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="color: #4CAF50; font-weight: 600;">${beat.sales || 0} ventas</p>
+                                <p style="color: #aaa; font-size: 0.8rem;">$${(beat.priceUSD * (beat.sales || 0)).toFixed(2)}</p>
+                            </div>
+                        `;
+                        
+                        topBeatsContainer.appendChild(beatElement);
+                    });
+                }
+            },
+            
+            // Mostrar sección
+            showSection(sectionId) {
+                // Ocultar todas las secciones
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Mostrar sección seleccionada
+                document.getElementById(`${sectionId}-section`).classList.add('active');
+                
+                // Actualizar contenido según la sección
+                if (sectionId === 'catalog') {
+                    this.renderBeats();
+                } else if (sectionId === 'admin') {
+                    this.renderAdminBeats();
+                    this.updateStats();
+                    this.switchAdminTab('manage');
+                }
+            },
+            
+            // Cambiar pestaña en admin
+            switchAdminTab(tabId) {
+                // Ocultar todo
+                document.querySelectorAll('.admin-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                document.querySelectorAll('.admin-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                
+                // Mostrar seleccionado
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+                
+                // Activar botón correspondiente
+                document.querySelectorAll('.admin-tab').forEach(tab => {
+                    if (tab.textContent.includes(tabId === 'manage' ? 'Gestionar' : 
+                                                tabId === 'tebex' ? 'Tebex' : 'Estadísticas')) {
+                        tab.classList.add('active');
+                    }
+                });
+            },
+            
+            // Mostrar mensaje
+            showMessage(text, type) {
+                const messageEl = document.getElementById('message');
+                messageEl.textContent = text;
+                messageEl.className = `message ${type}`;
+                
+                setTimeout(() => {
+                    messageEl.style.display = 'none';
+                }, 5000);
+            }
+        };
+
+        // Funciones globales
+        function grantAccess() {
+            BeatStore.grantAccess();
+        }
+        
+        function showSection(section) {
+            BeatStore.showSection(section);
+        }
+        
+        function switchAdminTab(tab) {
+            BeatStore.switchAdminTab(tab);
+        }
+        
+        function addNewBeat() {
+            BeatStore.addNewBeat();
+        }
+        
+        function saveTebexConfig() {
+            BeatStore.saveTebexConfig();
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            BeatStore.init();
+            
+            // Si ya hay email guardado, mostrar catálogo
+            if (BeatStore.userEmail && BeatStore.isValidEmail(BeatStore.userEmail)) {
+                BeatStore.showSection('catalog');
+            }
+        });
+
+        // Hacer disponible globalmente
+        window.BeatStore = BeatStore;
+        window.grantAccess = grantAccess;
+        window.showSection = showSection;
+        window.switchAdminTab = switchAdminTab;
+        window.addNewBeat = addNewBeat;
+        window.saveTebexConfig = saveTebexConfig;
+    </script>
+</body>
+</html>
